@@ -1,14 +1,29 @@
 
 #  AlgoVault 
-> **v1.0.0** — Modular algorithm archive and interactive portfolio dashboard.
+> Modular algorithm archive and interactive portfolio dashboard.
 
 ---
 
 ## Core Features
 
--  **Multi-Approach Tabbed Modal:** Compare multiple algorithmic solutions
--  **Syntax-Highlighted Code Viewer:** Integrated **Ace Editor** configured for secure, read-only code inspection and clipboard copying.
--  **CLI Content Automation:** Custom Node.js workflow (`npm run add`) that computes sequential IDs, appends entries to the dataset, and automatically resets staging templates.
+- **Multi-Approach Tabbed Modal:** Compare multiple algorithmic solutions.
+- **Syntax-Highlighted Code Viewer:** Integrated **Ace Editor** configured for secure, read-only code inspection and clipboard copying.
+- **Search and Filtering:** Filter solutions by language, difficulty, or category and search titles, descriptions, categories, and keywords.
+- **Responsive Filter Drawer:** Use the mobile sidebar to browse language and category filters.
+- **Empty State:** Reset every filter directly when no solutions match.
+- **Keyboard Shortcuts:** Navigate common actions without leaving the keyboard.
+- **CLI Content Automation:** Custom Node.js workflow (`npm run add`) that computes sequential IDs, appends entries to the dataset, and automatically resets the staging template.
+
+### Keyboard Shortcuts
+
+| Key | Action |
+| :--- | :--- |
+| `/` | Focus the search bar |
+| `?` | Toggle keyboard shortcut help |
+| `Esc` | Close the open modal, mobile drawer, or shortcut help |
+| `R` | Reset all language, difficulty, category, and search filters |
+
+Keyboard shortcuts are ignored while typing in the search field or using modifier keys.
 
 ---
 
@@ -30,23 +45,27 @@
 ### Prerequisites
 
 - Node.js (v18+ recommended)
-- npm or yarn
+- npm
 
 ### Installation & Run
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/your-username/algovault.git](https://github.com/your-username/algovault.git)
+   git clone https://github.com/ma44ass/algovault.git
    cd algovault
+   ```
 2. **Install dependencies:**
     ```bash
     npm install
+    ```
 3. **Start development server:**
     ```bash
     npm run dev
- ## Content Workflow Automation
+    ```
 
--Adding new algorithmic solutions is handled locally via a CLI automation script
+## Content Workflow Automation
+
+Adding new algorithmic solutions is handled locally through the CLI automation script.
 
 1. **Fill out the staging file at src/data/new-solution.json**
     ```json
@@ -68,15 +87,19 @@
     ```
 2. **Execute the automation command:**
     ```bash
-    npm run build
- ## Project structure
+    npm run add
+    ```
+
+The script assigns the next sequential ID, appends the solution to `src/data/solutions.json`, and resets `src/data/new-solution.json` to an empty template.
+
+## Project structure
 
 ```text
     algovault/
     ├── scripts/
     │   └── add-solution.js         # CLI automation for data staging
     ├── src/    
-    │   ├── components/             # UI building blocks (Header, Sidebar, Modals)
+    │   ├── components/             # UI building blocks
     │   ├── data/   
     │   │   ├── new-solution.json   # Local staging template
     │   │   └── solutions.json      # Primary algorithm dataset
