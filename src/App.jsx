@@ -26,6 +26,14 @@ export default function App() {
     );
   }
 
+  const handleResetFilters = () => {
+    setSelectedLanguage("all");
+    setSelectedDifficulty("all");
+    setSelectedCategories([]);
+    setSearchQuery("");
+
+  }
+
   return (
     <div className="min-h-screen bg-[#FBF9F1] text-[#2C302E] font-sans flex">
       <Sidebar
@@ -60,7 +68,7 @@ export default function App() {
             searchQuery={searchQuery}
             selectedCategories={selectedCategories}
             onOpenModal={(solution) => setSelectedSolution(solution)}
-            
+            onResetFilters={handleResetFilters}
           />
         </div>
       </main>

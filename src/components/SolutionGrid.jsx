@@ -9,6 +9,7 @@ export default function SolutionGrid({
   searchQuery,
   onOpenModal,
   selectedCategories = [],
+  onResetFilters
 }) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
@@ -43,12 +44,18 @@ export default function SolutionGrid({
 
   if (filteredSolutions.length === 0) {
     return (
-      <div className="text-center py-12 bg-[#F7F4EA] border border-[#E5E0D8] rounded-2xl">
+      <div className="text-center py-12 bg-[#F7F4EA] border border-[#E5E0D8] rounded-xl">
         <p className="text-[#1A1C1A] font-medium">No solutions found.</p>
-        <p className="text-[#6C726E] text-sm mt-1">
+        <p className="text-[#6C726E] text-md mt-1">
           Try adjusting your category checkboxes, difficulty filter, or search
           query.
         </p>
+        <button
+          type="button" 
+          onClick={onResetFilters}
+          className="mt-4 inline-flex items-center justify-center rounded-lg bg-[#E2703A] px-4 py-2 text-md font-medium text-white hover:bg-[#cf622f] cursor-pointer">
+          Reset All filters
+        </button>
       </div>
     );
   }
