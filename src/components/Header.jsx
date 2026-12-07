@@ -6,11 +6,10 @@ export default function Header({
   setSelectedDifficulty,
   onOpenSidebar,
   activeFilterCount = 0,
+  searchInputRef,
+
 }) {
   const difficulties = ["all", "Easy", "Intermediate"];
-
-
-
 
   return (
     <header className="border-b border-[#E5E0D8] bg-[#FBF9F1] px-4 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
@@ -33,14 +32,20 @@ export default function Header({
             </span>
           )}
         </button>
-
-        <input
+          <div className="relative w-full">
+            <input
+          ref={searchInputRef}
           className="w-full bg-[#F0ECE1] border border-[#E5E0D8] rounded-lg px-4 py-2.5 text-md text-[#1A1C1A] placeholder-[#8A908C] focus:outline-none focus:ring-2 focus:ring-[#E2703A]/40 transition-all"
           type="text"
           value={searchQuery}
           placeholder="Search algorithms, categories, or keywords..."
           onChange={(e) => setSearchQuery(e.target.value)}
         />
+        <kbd className="hidden sm:inline-flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 text-[13px] font-mono text-[#8A908C] bg-[#FBF9F1] border border-[#E5E0D8] rounded"> 
+          / 
+        </kbd>
+
+          </div>
       </div>
 
       <div className="flex items-center flex-wrap gap-2">
