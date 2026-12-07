@@ -38,8 +38,6 @@ export default function App() {
 
 useEffect(() => {
   const handleKeyDown = (e) => {
-    console.log("key:", e.key, "target:", e.target?.tagName);
-
     const isTyping = document.activeElement === searchInputRef.current;
 
      /*Escape key*/
