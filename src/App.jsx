@@ -1,4 +1,4 @@
-import { useRef, useState,useEffect } from "react";
+import { useState } from "react";
 
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
@@ -9,75 +9,36 @@ import ShortcutsHelp from "./components/ShortcutsHelp";
 
 import solutions from "./data/solutions.json";
 
+import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
+import { useUrlFilters } from "./hooks/useUrlFilters";
+
 export default function App() {
-  const [selectedLanguage, setSelectedLanguage] = useState("all");
-  const [selectedDifficulty, setSelectedDifficulty] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
   const [selectedSolution, setSelectedSolution] = useState(null);
-  const [selectedCategories, setSelectedCategories] = useState([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
-  const searchInputRef = useRef(null);
+
+  const {
+    selectedLanguage,
+    setSelectedLanguage,
+    selectedDifficulty,
+    setSelectedDifficulty,
+    searchQuery,
+    setSearchQuery,
+    selectedCategories,
+    setSelectedCategories,
+    handleToggleCategory,
+    handleResetFilters,
+  } = useUrlFilters();
+
+  const { searchInputRef } = useKeyboardShortcuts({
+    shortcutsOpen,
+    setShortcutsOpen,
+    sidebarOpen,
+    setSidebarOpen,
+    onResetFilters: handleResetFilters,
+  });
 
   const totalSolutions = solutions.length;
-
-  const handleToggleCategory = (category) => {
-    setSelectedCategories((prev) =>
-    prev.includes(category) 
-     ? prev.filter((item) => item !== category)
-     : [...prev,category]
-    );
-  }
-
-  const handleResetFilters = () => {
-    setSelectedLanguage("all");
-    setSelectedDifficulty("all");
-    setSelectedCategories([]);
-    setSearchQuery("");
-  }
-
-useEffect(() => {
-  const handleKeyDown = (e) => {
-    const isTyping = document.activeElement === searchInputRef.current;
-
-     /*Escape key*/
-    if(e.key === "Escape"){
-      if(selectedSolution){
-        setSelectedSolution(null)
-      } else if(shortcutsOpen){
-        setShortcutsOpen(false)
-      } else if(sidebarOpen){
-        setSidebarOpen(false)
-      }
-      return;
-    }
-
-    if(isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
-
-    /* / , ? and r keys*/
-    if(e.key === "/"){
-      e.preventDefault();
-      setShortcutsOpen(false);
-      searchInputRef.current?.focus();
-    } else if (e.key === "?"){
-      e.preventDefault();
-      setShortcutsOpen((prev) => !prev)
-    } else if(e.key.toLowerCase()=== "r"){
-      e.preventDefault();
-      if (
-        document.activeElement instanceof HTMLElement &&
-        document.activeElement !== searchInputRef.current
-      ) {
-        document.activeElement.blur();
-      }
-      handleResetFilters();
-    }
-  }
-
-  window.addEventListener("keydown", handleKeyDown);
-
-  return() => window.removeEventListener("keydown", handleKeyDown);
-  },[selectedSolution, shortcutsOpen, sidebarOpen])
 
   return (
     <div className="min-h-screen bg-[#FBF9F1] text-[#2C302E] font-sans flex">
@@ -87,7 +48,7 @@ useEffect(() => {
         setSelectedLanguage={setSelectedLanguage}
         selectedCategories={selectedCategories}
         onToggleCategory={handleToggleCategory}
-        onClearCategories={()=> setSelectedCategories([])}
+        onClearCategories={() => setSelectedCategories([])}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
@@ -126,10 +87,10 @@ useEffect(() => {
       />
 
       <ShortcutsHelp
-  isOpen={shortcutsOpen}
-  onToggle={() => setShortcutsOpen((prev) => !prev)}
-  onClose={() => setShortcutsOpen(false)}
-/>
+        isOpen={shortcutsOpen}
+        onToggle={() => setShortcutsOpen((prev) => !prev)}
+        onClose={() => setShortcutsOpen(false)}
+      />
     </div>
   );
 }
