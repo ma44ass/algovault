@@ -12,6 +12,8 @@
 - **Responsive Filter Drawer:** Use the mobile sidebar to browse language and category filters.
 - **Empty State:** Reset every filter directly when no solutions match.
 - **Keyboard Shortcuts:** Navigate common actions without leaving the keyboard.
+- **URL-Synced Filters:** Language, difficulty, category, and search filters are reflected in the URL and restored when navigating browser history.
+- **On-Demand Code Modal:** The code viewer is lazy-loaded when a solution is opened, with a loading overlay displayed while it loads.
 - **CLI Content Automation:** Custom Node.js workflow (`npm run add`) that computes sequential IDs, appends entries to the dataset, and automatically resets the staging template.
 
 ### Keyboard Shortcuts
@@ -24,6 +26,14 @@
 | `R` | Reset all language, difficulty, category, and search filters |
 
 Keyboard shortcuts are ignored while typing in the search field or using modifier keys.
+
+---
+
+## Hooks and Lazy Loading
+
+- `useUrlFilters` initializes filters from the URL query parameters (`lang`, `diff`, `cat`, and `q`), keeps the URL in sync as filters change, and restores filter state on browser back/forward navigation.
+- `useKeyboardShortcuts` registers and cleans up the global keyboard handler and provides the search input ref used by `/` to focus the search field.
+- `CodeModal` is imported with `React.lazy` and rendered inside `Suspense` only after a solution is selected. While the modal chunk loads, the app displays a "Loading editor..." overlay.
 
 ---
 
@@ -103,6 +113,9 @@ The script assigns the next sequential ID, appends the solution to `src/data/sol
     │   ├── data/   
     │   │   ├── new-solution.json   # Local staging template
     │   │   └── solutions.json      # Primary algorithm dataset
+    │   ├── hooks/
+    │   │   ├── useKeyboardShortcuts.js # Keyboard shortcuts and search ref
+    │   │   └── useUrlFilters.js    # URL-backed filter state
     │   ├── App.jsx                 # Main application root
     │   └── main.jsx                # React entry point
     ├── package.json
