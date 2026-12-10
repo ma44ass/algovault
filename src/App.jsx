@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import HeroBanner from "./components/HeroBanner";
 import SolutionGrid from "./components/SolutionGrid";
-import CodeModal from "./components/CodeModal";
+const CodeModal = lazy(() => import("./components/CodeModal"));
 import ShortcutsHelp from "./components/ShortcutsHelp";
 
 import solutions from "./data/solutions.json";
@@ -80,11 +80,21 @@ export default function App() {
         </div>
       </main>
 
-      <CodeModal
-        key={selectedSolution ? selectedSolution.id : "closed"}
-        solution={selectedSolution}
-        onClose={() => setSelectedSolution(null)}
-      />
+      {selectedSolution && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 text-lg font-semibold text-white">
+              Loading editor...
+            </div>
+          }
+        >
+          <CodeModal
+            key={selectedSolution ? selectedSolution.id : "closed"}
+            solution={selectedSolution}
+            onClose={() => setSelectedSolution(null)}
+          />
+        </Suspense>
+      )}
 
       <ShortcutsHelp
         isOpen={shortcutsOpen}
