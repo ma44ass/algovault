@@ -423,7 +423,7 @@
     "id": 21,
     "title": "Smallest Common Multiple",
     "language": "javascript",
-    "difficulty": "Medium",
+    "difficulty": "Intermediate",
     "category": "Math & Ranges",
     "description": "Return the smallest common multiple of two given numbers that is evenly divisible by both and by all sequential numbers in the range between them, regardless of input order.",
     "src": "FreeCodeCamp",
@@ -434,5 +434,27 @@
         "code": "function smallestCommons(arr) {\n  const min = Math.min(arr[0], arr[1]);\n  const max = Math.max(arr[0], arr[1]);\n\n  const range = [];\n  for (let i = min; i <= max; i++) {\n    range.push(i);\n  }\n\n  for (let multiple = max; ; multiple += max) {\n    if (range.every((num) => multiple % num === 0)) {\n      return multiple;\n    }\n  }\n}"
       }
     ]
+  },
+  {
+    "id": 22,
+    "title": "Create a Deep Flattening Tool",
+    "language": "javascript",
+    "difficulty": "Intermediate",
+    "category": "Array Transformation",
+    "description": "Flatten a nested array of arbitrary depth into a single one-dimensional array while leaving non-array values intact and avoiding Array.prototype.flat(), flatMap(), and global variables.",
+    "src": "freeCodeCamp",
+    "approaches": [
+      {
+        "name": "Approach 1: Recursive Reduce",
+        "description": "Reduces over the array and recursively calls steamrollArray on nested arrays while spreading non-array items directly into a new accumulator array.",
+        "code": "function steamrollArray(arr) {\n  return arr.reduce((flattened, item) => {\n    if (Array.isArray(item)) {\n      return [...flattened, ...steamrollArray(item)];\n    }\n\n    return [...flattened, item];\n  }, []);\n}"
+      },
+      {
+        "name": "Approach 2: Iterative Queue with Unshift",
+        "description": "Copies the input array so the original stays unmutated, repeatedly shifts the front item, prepends nested array elements back to the front, and collects non-array elements in order.",
+        "code": "function steamrollArray(arr) {\n  const queue = [...arr];\n  const flattened = [];\n\n  while (queue.length > 0) {\n    const current = queue.shift();\n\n    if (Array.isArray(current)) {\n      queue.unshift(...current);\n    } else {\n      flattened.push(current);\n    }\n  }\n\n  return flattened;\n}"
+      }
+    ],
+    "addedAt": "2026-12-14"
   }
 ]
