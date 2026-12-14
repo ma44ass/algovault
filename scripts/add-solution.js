@@ -1,60 +1,62 @@
-import fs from 'fs';
-import path from 'path';
-import process from 'node:process';
-import { fileURLToPath } from 'url';
-
+import fs from "fs";
+import path from "path";
+import process from "node:process";
+import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const solutionsPath = path.resolve(__dirname, '../src/data/solutions.json');
-const stagingPath = path.resolve(__dirname, '../src/data/new-solution.json');
-try{
+const solutionsPath = path.resolve(__dirname, "../src/data/solutions.json");
+const stagingPath = path.resolve(__dirname, "../src/data/new-solution.json");
+try {
+  const solutionsData = fs.readFileSync(solutionsPath, "utf8");
+  const stagingData = fs.readFileSync(stagingPath, "utf8");
 
-    const solutionsData = fs.readFileSync(solutionsPath, 'utf8');
-    const stagingData = fs.readFileSync(stagingPath, 'utf8');
+  const solutions = JSON.parse(solutionsData);
+  const newSolution = JSON.parse(stagingData);
 
-    const solutions = JSON.parse(solutionsData);
-    const newSolution = JSON.parse(stagingData);
+  if (!newSolution.title || !newSolution.title.trim()) {
+    console.error(
+      'Error: Please provide a "title" in new-solution.json before running the script.',
+    );
+    process.exit(1);
+  }
 
-    if(!newSolution.title || !newSolution.title.trim()){
-        console.error('Error: Please provide a "title" in new-solution.json before running the script.' );
-        process.exit(1)
-    }
+  const maxId = solutions.reduce((max, item) => Math.max(max, item.id), 0);
+  const addedAt = new Date().toISOString().slice(0, 10);
+  const nextId = maxId + 1;
 
-    const maxId = solutions.reduce((max,item) => Math.max(max, item.id), 0);
+  const finalSolution = {
+    ...newSolution,
+    id: nextId,
+    addedAt: newSolution.addedAt || addedAt,
+  };
 
-    const finalSolution = {
-        id: newSolution.id = maxId + 1,
-        ...newSolution
-    }
-    
+  solutions.push(finalSolution);
 
-    solutions.push(finalSolution);
+  fs.writeFileSync(solutionsPath, JSON.stringify(solutions, null, 2));
 
-    fs.writeFileSync(solutionsPath, JSON.stringify(solutions, null, 2));
+  const emptyTemplate = {
+    title: "",
+    language: "javaScript",
+    difficulty: "Easy",
+    category: "Sets & Membership",
+    description: "",
+    src: "freeCodeCamp",
+    approaches: [
+      {
+        name: "Approach 1: ",
+        description: "",
+        code: "",
+      },
+    ],
+  };
 
-    const emptyTemplate = {
-        title : "",
-        language : "javaScript",
-        difficulty : "Easy",
-        category : "Sets & Membership",
-        description : "",
-        src: "freeCodeCamp",
-        approaches : [
-            {
-                "name" : "Approach 1: ",
-                "description" : "",
-                "code": ""
-            }
-        ]
-    };
+  fs.writeFileSync(stagingPath, JSON.stringify(emptyTemplate, null, 2));
 
-    fs.writeFileSync(stagingPath, JSON.stringify(emptyTemplate, null, 2));
-
-    console.log(`Success! Added "${newSolution.title}" with ID #${newSolution.id} to your solutions library.`);
-
-
+  console.log(
+    `Success! Added "${newSolution.title}" with ID #${nextId} to your solutions library.`,
+  );
 } catch (error) {
-    console.log("Automation failed:", error.message);
+  console.log("Automation failed:", error.message);
 }
