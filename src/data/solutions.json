@@ -418,5 +418,21 @@
         "code": "function whatIsInAName(objectArray, sourceObject) {\n  const sourceEntries = Object.entries(sourceObject);\n\n  return objectArray.filter((object) => {\n    for (const [key, value] of sourceEntries) {\n      if (!Object.hasOwn(object, key) || object[key] !== value) {\n        return false;\n      }\n    }\n\n    return true;\n  });\n}"
       }
     ]
+  },
+  {
+    "id": 21,
+    "title": "Smallest Common Multiple",
+    "language": "javascript",
+    "difficulty": "Medium",
+    "category": "Math & Ranges",
+    "description": "Return the smallest common multiple of two given numbers that is evenly divisible by both and by all sequential numbers in the range between them, regardless of input order.",
+    "src": "FreeCodeCamp",
+    "approaches": [
+      {
+        "name": "Approach 1: Normalized Range + Multiples of Max + Every",
+        "description": "Normalizes min and max with Math.min and Math.max so descending inputs work cleanly, builds the inclusive range from min to max, and steps through multiples of max until .every() confirms full divisibility across the range.",
+        "code": "function smallestCommons(arr) {\n  const min = Math.min(arr[0], arr[1]);\n  const max = Math.max(arr[0], arr[1]);\n\n  const range = [];\n  for (let i = min; i <= max; i++) {\n    range.push(i);\n  }\n\n  for (let multiple = max; ; multiple += max) {\n    if (range.every((num) => multiple % num === 0)) {\n      return multiple;\n    }\n  }\n}"
+      }
+    ]
   }
 ]
