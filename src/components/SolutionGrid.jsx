@@ -9,11 +9,11 @@ export default function SolutionGrid({
   searchQuery,
   onOpenModal,
   selectedCategories = [],
-  onResetFilters
+  onResetFilters,
 }) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
-  
+
   const filteredSolutions = solutions.filter((item) => {
     const matchesLanguage =
       selectedLanguage === "all" ||
@@ -51,14 +51,41 @@ export default function SolutionGrid({
           query.
         </p>
         <button
-          type="button" 
+          type="button"
           onClick={onResetFilters}
-          className="mt-4 inline-flex items-center justify-center rounded-lg bg-[#E2703A] px-4 py-2 text-md font-medium text-white hover:bg-[#cf622f] cursor-pointer">
+          className="mt-4 inline-flex items-center justify-center rounded-lg bg-[#E2703A] px-4 py-2 text-md font-medium text-white hover:bg-[#cf622f] cursor-pointer"
+        >
           Reset All filters
         </button>
       </div>
     );
   }
+
+  const newestIndex = filteredSolutions.reduce(
+    (mostRecentIndex, item, currentIndex, items) => {
+      const currentNewest = items[mostRecentIndex];
+      const itemDate = item.addedAt || "";
+      const newestDate = currentNewest.addedAt || "";
+
+      if (itemDate > newestDate) return currentIndex;
+      if (itemDate === newestDate && (item.id ?? 0) > (currentNewest.id ?? 0)) {
+        return currentIndex;
+      }
+      return mostRecentIndex;
+    },
+    0,
+  );
+
+  const displayedSolutions =
+    newestIndex > 0
+      ? [
+          filteredSolutions[newestIndex],
+          ...filteredSolutions.slice(0, newestIndex),
+          ...filteredSolutions.slice(newestIndex + 1),
+        ]
+      : filteredSolutions;
+
+  const featuredNewId = displayedSolutions[0]?.id;
 
   const totalPages = Math.ceil(filteredSolutions.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -84,7 +111,10 @@ export default function SolutionGrid({
             }}
             className="group cursor-pointer"
           >
-            <SolutionCard solution={solution} />
+            <SolutionCard
+              solution={solution}
+              isNew={solution.id === featuredNewId}
+            />
           </div>
         ))}
       </div>

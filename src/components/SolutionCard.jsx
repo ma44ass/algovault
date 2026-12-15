@@ -4,7 +4,7 @@ const difficultyMarker = {
   Hard: "text-rose-700",
 };
 
-export default function SolutionCard({ solution }) {
+export default function SolutionCard({ solution, isNew = false }) {
   const approachCount = solution.approaches?.length || 1;
   const difficultyClass =
     difficultyMarker[solution.difficulty] || "text-[#5C625E]";
@@ -20,8 +20,14 @@ export default function SolutionCard({ solution }) {
           <h3 className="text-md font-bold text-[#1A1C1A] group-hover:text-[#E2703A] transition-colors truncate">
             {solution.title}
           </h3>
-        </div>
 
+          {/*new solution badge*/}
+          {isNew && (
+            <span className="text-[13px] font-semibold tracking-wider px-2 py-0.5 rounded-md bg-[#1B680C]/15 text-[#1B680C] shrink-0 motion-safe:animate-pulse">
+              New
+            </span>
+          )}
+        </div>
         <p className="text-sm text-[#6C726E] line-clamp-1">
           {solution.description}
         </p>
