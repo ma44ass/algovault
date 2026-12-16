@@ -60,32 +60,19 @@ export default function SolutionGrid({
       </div>
     );
   }
+  const globalNewestDateValue = solutions.reduce((latestTime, item) => {
+    if (!item.addedAt) return latestTime;
+    const parsedTime = Date.parse(item.addedAt);
+    if (Number.isNaN(parsedTime)) return latestTime;
+    return parsedTime > latestTime ? parsedTime : latestTime;
+  }, Number.NEGATIVE_INFINITY);
 
-  const newestIndex = filteredSolutions.reduce(
-    (mostRecentIndex, item, currentIndex, items) => {
-      const currentNewest = items[mostRecentIndex];
-      const itemDate = item.addedAt || "";
-      const newestDate = currentNewest.addedAt || "";
-
-      if (itemDate > newestDate) return currentIndex;
-      if (itemDate === newestDate && (item.id ?? 0) > (currentNewest.id ?? 0)) {
-        return currentIndex;
-      }
-      return mostRecentIndex;
-    },
-    0,
-  );
-
-  const displayedSolutions =
-    newestIndex > 0
-      ? [
-          filteredSolutions[newestIndex],
-          ...filteredSolutions.slice(0, newestIndex),
-          ...filteredSolutions.slice(newestIndex + 1),
-        ]
-      : filteredSolutions;
-
-  const featuredNewId = displayedSolutions[0]?.id;
+  const isGlobalNewestByDate = (item) => {
+    if (!item.addedAt || globalNewestDateValue === Number.NEGATIVE_INFINITY) {
+      return false;
+    }
+    return Date.parse(item.addedAt) === globalNewestDateValue;
+  };
 
   const totalPages = Math.ceil(filteredSolutions.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -113,39 +100,41 @@ export default function SolutionGrid({
           >
             <SolutionCard
               solution={solution}
-              isNew={solution.id === featuredNewId}
+              isNew={isGlobalNewestByDate(solution)}
             />
           </div>
         ))}
       </div>
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-[#E5E0D8]">
-          <span className=" text-md text-[#8A908C] font-medium">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#E5E0D8]">
+          <span className="text-sm sm:text-md text-[#8A908C] font-medium text-center sm:text-left">
             Showing {startIndex + 1} to{" "}
             {Math.min(startIndex + itemsPerPage, filteredSolutions.length)} of{" "}
             {filteredSolutions.length} solutions
           </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between sm:justify-end gap-2">
             <button
+              type="button"
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              className="px-3 py-1.5 rounded-sm bg-[#F7F4EA] border border-[#E5E0D8] text-md font-semibold text-[#1A1C1A] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#EFEADF] transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-sm bg-[#F7F4EA] border border-[#E5E0D8] text-sm sm:text-md font-semibold text-[#1A1C1A] whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#EFEADF] transition-colors cursor-pointer"
             >
               &larr; Prev
             </button>
 
-            <span className="text-md font-semibold text-[#6C726E] px-2">
+            <span className="text-sm sm:text-md font-semibold text-[#6C726E] px-2 whitespace-nowrap shrink-0">
               Page {currentPage} of {totalPages}
             </span>
 
             <button
+              type="button"
               onClick={() =>
                 setCurrentPage((prev) => Math.min(prev + 1, totalPages))
               }
               disabled={currentPage === totalPages}
-              className="px-3 py-1.5 rounded-sm bg-[#F7F4EA] border border-[#E5E0D8] text-md font-semibold text-[#1A1C1A] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#EFEADF] transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-sm bg-[#F7F4EA] border border-[#E5E0D8] text-sm sm:text-md font-semibold text-[#1A1C1A] whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#EFEADF] transition-colors cursor-pointer"
             >
               Next &rarr;
             </button>
