@@ -456,5 +456,27 @@
       }
     ],
     "addedAt": "2026-12-14"
+  },
+  {
+    "title": "Everything Be True",
+    "language": "javaScript",
+    "difficulty": "Easy",
+    "category": "Sets & Membership",
+    "description": "Check if a predicate (second argument) is truthy on all elements of a collection (first argument).",
+    "src": "freeCodeCamp",
+    "approaches": [
+      {
+        "name": "Approach 1: .every()",
+        "description": "Tests whether every object in the collection has a truthy value for the given key, short-circuiting as soon as a falsy value is found.",
+        "code": "function truthCheck(collection, pre) {\n    return collection.every((item) => Boolean(item && item[pre]));\n}"
+      },
+      {
+        "name": "Approach 2: for...of Loop",
+        "description": "Iterates through each element in the collection and returns false immediately if the item or item[pre] evaluates to falsy.",
+        "code": "function loopTruthCheck(collection, pre) {\n    for (const item of collection) {\n        if (!item || !item[pre]) {\n            return false;\n        }\n    }\n    return true;\n}"
+      }
+    ],
+    "id": 23,
+    "addedAt": "2026-12-16"
   }
 ]
